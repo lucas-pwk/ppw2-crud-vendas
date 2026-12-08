@@ -1,0 +1,49 @@
+# Build do Maven
+/target/
+target/
+*.war
+*.ear
+*.class
+dependency-reduced-pom.xml
+
+# NetBeans (o nb-configuration.xml do projeto base é mantido de propósito)
+nbproject/private/
+nbactions.xml
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse / VS Code
+.classpath
+.project
+.settings/
+.factorypath
+bin/
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs e temporários
+*.log
+*.tmp
+*.swp
+*~
+
+# Imagens enviadas pelos usuários em tempo de execução
+uploads/
+vendas-uploads/
+
+# Configurações locais com senhas
+*.env
+.env
