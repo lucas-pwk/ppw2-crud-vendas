@@ -40,7 +40,7 @@
                 </div>
             </f:facet>
 
-            <p:column headerText="Imagem" style="width: 6rem">
+            <p:column headerText="Imagem" style="width: 9%">
                 <p:graphicImage value="/imagens/#{p.caminhoImagem}" styleClass="miniatura"
                                 alt="#{p.nome}" title="#{p.nome}" rendered="#{p.possuiImagem}"/>
                 <h:panelGroup styleClass="miniatura-vazia" layout="block" rendered="#{not p.possuiImagem}">
@@ -48,32 +48,32 @@
                 </h:panelGroup>
             </p:column>
 
-            <p:column headerText="Nome" sortBy="#{p.nome}" filterBy="#{p.nome}" filterMatchMode="contains">
+            <p:column headerText="Nome" sortBy="#{p.nome}" filterBy="#{p.nome}" filterMatchMode="contains" style="width: 25%">
                 <h:outputText value="#{p.nome}" style="font-weight: 600" title="#{p.descricao}"/>
             </p:column>
 
-            <p:column headerText="Marca" sortBy="#{p.marca.nome}" filterBy="#{p.marca.nome}" filterMatchMode="contains" style="width: 11rem">
+            <p:column headerText="Marca" sortBy="#{p.marca.nome}" filterBy="#{p.marca.nome}" filterMatchMode="contains" style="width: 13%">
                 <h:outputText value="#{p.marca.nome}"/>
                 <p:tag value="inativa" severity="danger" rendered="#{not p.marca.ativa}" style="margin-left: 6px"/>
             </p:column>
 
             <p:column headerText="Categoria" sortBy="#{produtoBean.caminhoCategoria(p)}"
-                      filterBy="#{produtoBean.caminhoCategoria(p)}" filterMatchMode="contains">
+                      filterBy="#{produtoBean.caminhoCategoria(p)}" filterMatchMode="contains" style="width: 23%">
                 <h:outputText value="#{produtoBean.caminhoCategoria(p)}"/>
             </p:column>
 
-            <p:column headerText="Preço" sortBy="#{p.preco}" style="width: 9rem; text-align: right">
+            <p:column headerText="Preço" sortBy="#{p.preco}" style="width: 11%; text-align: right">
                 <h:outputText value="#{p.preco}">
                     <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR"/>
                 </h:outputText>
             </p:column>
 
-            <p:column headerText="Estoque" sortBy="#{p.quantidadeEstoque}" style="width: 8rem; text-align: center">
+            <p:column headerText="Estoque" sortBy="#{p.quantidadeEstoque}" style="width: 10%; text-align: center">
                 <p:tag value="#{p.semEstoque ? 'Sem estoque' : p.quantidadeEstoque}"
                        severity="#{p.semEstoque ? 'danger' : 'success'}"/>
             </p:column>
 
-            <p:column headerText="Ações" styleClass="coluna-acoes">
+            <p:column headerText="Ações" styleClass="coluna-acoes" style="width: 9%">
                 <p:commandButton icon="pi pi-pencil" title="Editar"
                                  styleClass="rounded-button ui-button-flat"
                                  actionListener="#{produtoBean.editar(p)}"
