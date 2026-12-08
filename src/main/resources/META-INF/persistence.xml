@@ -11,6 +11,9 @@
     <persistence-unit name="vendasPU" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
+        <class>br.edu.vendas.model.Marca</class>
+        <class>br.edu.vendas.model.Categoria</class>
+        <class>br.edu.vendas.model.Produto</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
 
         <properties>
