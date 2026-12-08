@@ -2,10 +2,50 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
                 xmlns:ui="jakarta.faces.facelets"
                 template="/template.xhtml"
                 xmlns:p="primefaces">
+    <ui:param name="titulo" value="Dashboard"></ui:param>
 
-    <h1>Bem vindo ao sistema...</h1>
+    <h2 style="margin-top: 0">Bem-vindo ao Sistema de Vendas</h2>
+    <p class="texto-suave">Módulo base do catálogo: cadastre marcas, organize as categorias em árvore e mantenha os produtos com imagem.</p>
 
+    <p:staticMessage severity="error" summary="Banco de dados" detail="#{dashboardBean.erro}"
+                     rendered="#{not empty dashboardBean.erro}" style="width: 100%; margin-bottom: 16px"/>
+
+    <div class="cartoes">
+        <a class="cartao" href="#{request.contextPath}/marca.xhtml">
+            <span class="icone azul"><i class="pi pi-tag"></i></span>
+            <span>
+                <span class="valor">#{dashboardBean.marcasAtivas}</span><br/>
+                <span class="rotulo">Marcas ativas</span>
+            </span>
+        </a>
+        <a class="cartao" href="#{request.contextPath}/categoria.xhtml">
+            <span class="icone roxo"><i class="pi pi-sitemap"></i></span>
+            <span>
+                <span class="valor">#{dashboardBean.categorias}</span><br/>
+                <span class="rotulo">Categorias</span>
+            </span>
+        </a>
+        <a class="cartao" href="#{request.contextPath}/produto.xhtml">
+            <span class="icone verde"><i class="pi pi-box"></i></span>
+            <span>
+                <span class="valor">#{dashboardBean.produtos}</span><br/>
+                <span class="rotulo">Produtos (#{dashboardBean.produtosSemEstoque} sem estoque)</span>
+            </span>
+        </a>
+        <div class="cartao">
+            <span class="icone laranja"><i class="pi pi-wallet"></i></span>
+            <span>
+                <span class="valor">
+                    <h:outputText value="#{dashboardBean.valorEstoque}">
+                        <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR"/>
+                    </h:outputText>
+                </span><br/>
+                <span class="rotulo">Valor total em estoque</span>
+            </span>
+        </div>
+    </div>
 </ui:composition>
