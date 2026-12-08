@@ -10,6 +10,8 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <jakartaee>11.0.0-M1</jakartaee>
+        <hibernate.version>7.1.0.Final</hibernate.version>
+        <hibernate-validator.version>9.0.0.Final</hibernate-validator.version>
     </properties>
     
     <dependencies>
@@ -43,6 +45,18 @@
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <version>42.7.13</version>
+        </dependency>
+        <!-- JPA: o Tomcat não traz implementação, então o Hibernate vai dentro do WAR -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>${hibernate.version}</version>
+        </dependency>
+        <!-- Bean Validation (usado pelo JSF e pelo Hibernate antes de gravar) -->
+        <dependency>
+            <groupId>org.hibernate.validator</groupId>
+            <artifactId>hibernate-validator</artifactId>
+            <version>${hibernate-validator.version}</version>
         </dependency>
         <!-- Lombok - Remove Boilerplate Getter and Setter -->
         <dependency>
