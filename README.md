@@ -56,7 +56,7 @@ evoluídos. O código novo está organizado nos pacotes `br.edu.vendas.*` pedido
 | CDI | Weld Servlet | 6.0 |
 | ORM | Hibernate ORM (JPA 3.2) | 7.1 |
 | Validação | Hibernate Validator (Bean Validation 3.1) | 9.0 |
-| Banco de dados | PostgreSQL | 14+ (testado no 16) |
+| Banco de dados | PostgreSQL | 14+ (scripts testados no 16) |
 | Servidor | Apache Tomcat | 11 |
 | Build | Apache Maven | 3.9+ |
 | Utilitário | Lombok | 1.18 |
