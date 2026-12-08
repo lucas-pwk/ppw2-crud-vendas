@@ -11,15 +11,25 @@
 
     <!-- IMPLEMENTATION -->
     <cc:implementation>
-        <p:toolbar>
+        <p:toolbar styleClass="barra-crud">
             <p:toolbarGroup>
-                <p:commandButton value="#{cc.attrs.crudBean.estadoCrud == 'LISTAR'?'Listar':'Voltar'}" 
-                                 icon="pi pi-#{cc.attrs.crudBean.estadoCrud == 'LISTAR'?'search':'arrow-left'}"
-                                 actionListener="#{cc.attrs.crudBean.listar()}" update="@form">
+                <!-- Na listagem recarrega os dados; no formulário volta sem salvar (não valida o formulário) -->
+                <p:commandButton value="#{cc.attrs.crudBean.estadoCrud == 'LISTAR'?'Atualizar lista':'Voltar'}"
+                                 icon="pi pi-#{cc.attrs.crudBean.estadoCrud == 'LISTAR'?'refresh':'arrow-left'}"
+                                 actionListener="#{cc.attrs.crudBean.listar()}"
+                                 process="@this" update="@form"
+                                 styleClass="ui-button-secondary ui-button-outlined">
                 </p:commandButton>
                 <p:spacer width="5px"></p:spacer>
-                <p:commandButton value="Novo" icon="pi pi-file" actionListener="#{cc.attrs.crudBean.novo()}" update="@form"></p:commandButton>
-                <p:commandButton value="Salvar" icon="pi pi-save" rendered="#{cc.attrs.crudBean.estadoCrud != 'LISTAR'}" actionListener="#{cc.attrs.crudBean.salvar()}" update="@form"></p:commandButton>
+                <p:commandButton value="Novo" icon="pi pi-plus"
+                                 rendered="#{cc.attrs.crudBean.estadoCrud == 'LISTAR'}"
+                                 actionListener="#{cc.attrs.crudBean.novo()}"
+                                 process="@this" update="@form"></p:commandButton>
+                <p:commandButton value="Salvar" icon="pi pi-save"
+                                 rendered="#{cc.attrs.crudBean.estadoCrud != 'LISTAR'}"
+                                 actionListener="#{cc.attrs.crudBean.salvar()}"
+                                 process="@form" update="@form"
+                                 styleClass="ui-button-success"></p:commandButton>
             </p:toolbarGroup>
             <p:toolbarGroup align="right">
                 <cc:insertChildren></cc:insertChildren>

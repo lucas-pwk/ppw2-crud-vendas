@@ -1,10 +1,12 @@
-package br.edu.iftm.ppw2.aula1.util.exception;
+package br.edu.vendas.util.exception;
 
 /**
- *
- * @author danilo
+ * Erro de regra de negócio. A mensagem é mostrada ao usuário como está,
+ * por isso deve ser escrita em linguagem amigável.
  */
 public class ErroSistemaException extends Exception {
+
+    private static final long serialVersionUID = 1L;
 
     public ErroSistemaException(String message) {
         super(message);
@@ -13,5 +15,4 @@ public class ErroSistemaException extends Exception {
     public ErroSistemaException(String message, Throwable cause) {
         super(message, cause);
     }
-    
 }
