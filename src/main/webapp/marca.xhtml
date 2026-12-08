@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/template.xhtml"
+                xmlns:p="primefaces"
+                xmlns:si="jakarta.faces.composite/sicomp">
+    <ui:param name="titulo" value="Gerenciar Marcas"></ui:param>
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewAction action="#{marcaBean.iniciar()}"/>
+        </f:metadata>
+    </ui:define>
+
+    <h:form id="frmMarca">
+        <si:toolbarCrud crudBean="#{marcaBean}"></si:toolbarCrud>
+
+        <!-- ===================== LISTAGEM ===================== -->
+        <p:dataTable id="tabela" widgetVar="tblMarcas" rendered="#{marcaBean.listando}"
+                     value="#{marcaBean.entidades}" var="m"
+                     filteredValue="#{marcaBean.entidadesFiltradas}"
+                     paginator="true" rows="10" rowsPerPageTemplate="5,10,20,50"
+                     paginatorPosition="bottom"
+                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                     currentPageReportTemplate="{startRecord}-{endRecord} de {totalRecords} marcas"
+                     emptyMessage="Nenhuma marca encontrada."
+                     stripedRows="true" reflow="true">
+
+            <f:facet name="header">
+                <div class="tabela-cabecalho">
+                    <span class="titulo-tabela">Marcas cadastradas</span>
+                    <span class="pesquisa-global">
+                        <i class="pi pi-search"></i>
+                        <p:inputText id="globalFilter" onkeyup="PF('tblMarcas').filter()" placeholder="Pesquisar em todas as colunas"/>
+                    </span>
+                </div>
+            </f:facet>
+
+            <p:column headerText="ID" sortBy="#{m.id}" styleClass="coluna-id">
+                <h:outputText value="#{m.id}"/>
+            </p:column>
+
+            <p:column headerText="Nome" sortBy="#{m.nome}" filterBy="#{m.nome}" filterMatchMode="contains">
+                <h:outputText value="#{m.nome}" style="font-weight: 600"/>
+            </p:column>
+
+            <p:column headerText="Descrição" sortBy="#{m.descricao}" filterBy="#{m.descricao}" filterMatchMode="contains">
+                <h:outputText value="#{empty m.descricao ? '—' : m.descricao}" styleClass="#{empty m.descricao ? 'texto-suave' : ''}"/>
+            </p:column>
+
+            <p:column headerText="Situação" sortBy="#{m.ativo}" filterBy="#{m.ativo ? 'Ativa' : 'Inativa'}" filterMatchMode="exact" style="width: 10rem">
+                <f:facet name="filter">
+                    <p:selectOneMenu onchange="PF('tblMarcas').filter()">
+                        <f:selectItem itemLabel="Todas" itemValue="#{null}" noSelectionOption="true"/>
+                        <f:selectItem itemLabel="Ativa" itemValue="Ativa"/>
+                        <f:selectItem itemLabel="Inativa" itemValue="Inativa"/>
+                    </p:selectOneMenu>
+                </f:facet>
+                <p:tag value="#{m.ativo ? 'Ativa' : 'Inativa'}" severity="#{m.ativo ? 'success' : 'danger'}"/>
+            </p:column>
+
+            <p:column headerText="Ações" styleClass="coluna-acoes">
+                <p:commandButton icon="pi pi-pencil" title="Editar"
+                                 styleClass="rounded-button ui-button-flat"
+                                 actionListener="#{marcaBean.editar(m)}"
+                                 process="@this" update="@form"/>
+                <p:commandButton icon="pi pi-trash" title="Excluir"
+                                 styleClass="rounded-button ui-button-danger ui-button-flat"
+                                 actionListener="#{marcaBean.excluir(m)}"
+                                 process="@this" update="@form">
+                    <p:confirm header="Confirmar exclusão"
+                               message="Excluir a marca '#{m.nome}'? Se ela tiver produtos, será apenas inativada."
+                               icon="pi pi-exclamation-triangle"/>
+                </p:commandButton>
+            </p:column>
+        </p:dataTable>
+
+        <!-- ===================== FORMULÁRIO ===================== -->
+        <p:outputPanel rendered="#{not marcaBean.listando}">
+            <h3>#{marcaBean.estadoCrud == 'CRIAR' ? 'Nova marca' : 'Editar marca'}</h3>
+            <div class="form-grid">
+                <div class="campo">
+                    <p:outputLabel for="nome" value="Nome"/>
+                    <p:inputText id="nome" value="#{marcaBean.entidade.nome}" maxlength="100"
+                                 placeholder="Ex.: Samsung"/>
+                    <p:message for="nome"/>
+                </div>
+
+                <div class="campo">
+                    <p:outputLabel for="ativo" value="Marca ativa?"/>
+                    <p:toggleSwitch id="ativo" value="#{marcaBean.entidade.ativo}"/>
+                    <span class="dica">Marcas inativas não aparecem no cadastro de novos produtos.</span>
+                </div>
+
+                <div class="campo campo-largo">
+                    <p:outputLabel for="descricao" value="Descrição"/>
+                    <p:inputTextarea id="descricao" value="#{marcaBean.entidade.descricao}" rows="3"
+                                     maxlength="255" counter="contador"
+                                     counterTemplate="{0} caracteres restantes" autoResize="false"/>
+                    <h:outputText id="contador" styleClass="dica"/>
+                    <p:message for="descricao"/>
+                </div>
+            </div>
+        </p:outputPanel>
+    </h:form>
+</ui:composition>
