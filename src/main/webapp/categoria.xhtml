@@ -114,7 +114,7 @@
                     <p:selectOneMenu id="pai" value="#{categoriaBean.entidade.categoriaPai}"
                                      converter="categoriaConverter"
                                      filter="true" filterMatchMode="contains"
-                                     filterPlaceholder="Pesquisar categoria">
+                                     filterPlaceholder="Pesquisar categoria" height="330">
                         <f:selectItem itemLabel="(Nenhuma - categoria raiz)" itemValue="#{null}" noSelectionOption="true"/>
                         <f:selectItems value="#{categoriaBean.opcoesCategoriaPai}" var="o"
                                        itemLabel="#{o.rotulo}" itemValue="#{o.categoria}"/>

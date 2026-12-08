@@ -116,7 +116,7 @@
                     <p:outputLabel for="categoria" value="Categoria"/>
                     <!-- Seleção hierárquica: cada nível recebe um recuo no rótulo (ver CategoriaOpcao) -->
                     <p:selectOneMenu id="categoria" value="#{produtoBean.entidade.categoria}"
-                                     converter="categoriaConverter"
+                                     converter="categoriaConverter" height="330"
                                      filter="true" filterMatchMode="contains">
                         <f:selectItem itemLabel="Selecione a categoria" itemValue="#{null}" noSelectionOption="true"/>
                         <f:selectItems value="#{produtoBean.opcoesCategoria}" var="o"
