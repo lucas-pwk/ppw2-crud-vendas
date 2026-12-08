@@ -42,8 +42,8 @@ public class CategoriaBean extends GenericCrud<Categoria, CategoriaService> {
     }
 
     @Override
-    protected void carregarLista() {
-        super.carregarLista();
+    protected void recarregarDados() {
+        super.recarregarDados();
         montarArvore(getEntidades());
     }
 

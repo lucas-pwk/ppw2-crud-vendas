@@ -110,7 +110,7 @@
 
                 <div class="campo">
                     <p:outputLabel for="pai" value="Categoria pai"/>
-                    <!-- Seleção hierárquica: cada nível recebe "-- " no início do rótulo -->
+                    <!-- Seleção hierárquica: cada nível recebe um recuo no rótulo (ver CategoriaOpcao) -->
                     <p:selectOneMenu id="pai" value="#{categoriaBean.entidade.categoriaPai}"
                                      converter="categoriaConverter"
                                      filter="true" filterMatchMode="contains"

@@ -65,8 +65,8 @@ public class ProdutoBean extends GenericCrud<Produto, ProdutoService> {
     }
 
     @Override
-    protected void carregarLista() {
-        super.carregarLista();
+    protected void recarregarDados() {
+        super.recarregarDados();
         caminhosCategoria.clear();
         for (Categoria c : categoriaService.listar()) {
             caminhosCategoria.put(c.getId(), c.getCaminho());

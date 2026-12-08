@@ -114,7 +114,7 @@
 
                 <div class="campo">
                     <p:outputLabel for="categoria" value="Categoria"/>
-                    <!-- Seleção hierárquica: "-- " por nível -->
+                    <!-- Seleção hierárquica: cada nível recebe um recuo no rótulo (ver CategoriaOpcao) -->
                     <p:selectOneMenu id="categoria" value="#{produtoBean.entidade.categoria}"
                                      converter="categoriaConverter"
                                      filter="true" filterMatchMode="contains">
@@ -148,7 +148,7 @@
                     <p:message for="descricao"/>
                 </div>
 
-                <!-- ---------- Imagem ---------- -->
+                <!-- Imagem do produto -->
                 <div class="campo campo-largo">
                     <p:outputLabel value="Imagem do produto"/>
                     <div class="previa-imagem">

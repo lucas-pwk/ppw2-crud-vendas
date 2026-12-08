@@ -113,7 +113,21 @@ public abstract class GenericCrud<E extends EntidadeBase, S extends GenericServi
         carregarLista();
     }
 
+    /** Recarrega a listagem; se o banco falhar, mostra uma mensagem em vez da página de erro. */
     protected void carregarLista() {
+        try {
+            recarregarDados();
+        } catch (RuntimeException ex) {
+            LOG.log(System.Logger.Level.ERROR, "Erro ao carregar a listagem", ex);
+            entidades = new ArrayList<>();
+            entidadesFiltradas = null;
+            addErro("Banco de dados", "Não foi possível carregar os dados. Verifique se o PostgreSQL está rodando "
+                    + "e se os scripts da pasta /sql foram executados.");
+        }
+    }
+
+    /** Busca os dados da listagem. As subclasses podem complementar (chamando super). */
+    protected void recarregarDados() {
         entidades = getService().listar();
         entidadesFiltradas = null;
     }
