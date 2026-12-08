@@ -65,6 +65,10 @@ public class Categoria implements EntidadeBase {
     @Transient
     private int nivel;
 
+    /** Caminho da categoria pai (vazio nas raízes); também preenchido pelo service. */
+    @Transient
+    private String caminhoPai;
+
     public void setNome(String nome) {
         this.nome = nome == null ? null : nome.trim();
     }
