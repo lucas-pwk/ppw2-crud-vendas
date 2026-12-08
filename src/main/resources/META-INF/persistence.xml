@@ -1,7 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
-    <!-- Define Persistence Unit -->
-    <persistence-unit name="my_persistence_unit">
-        
+    <!--
+        Unidade de persistência do Sistema de Vendas.
+        O Tomcat não tem JTA, por isso a transação é RESOURCE_LOCAL e quem abre/fecha
+        é o interceptor br.edu.vendas.util.TransacionalInterceptor.
+
+        Os dados de conexão podem ser trocados sem editar este arquivo, pelas variáveis
+        de ambiente VENDAS_DB_URL, VENDAS_DB_USER e VENDAS_DB_PASSWORD (ver README).
+    -->
+    <persistence-unit name="vendasPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/vendas"/>
+            <property name="jakarta.persistence.jdbc.user" value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password" value="123456"/>
+
+            <!-- As tabelas são criadas pelo script sql/01_ddl.sql; o Hibernate não altera o esquema -->
+            <property name="hibernate.hbm2ddl.auto" value="none"/>
+
+            <!-- Pool simples do próprio Hibernate (suficiente para a disciplina) -->
+            <property name="hibernate.connection.pool_size" value="10"/>
+
+            <!-- SQL no console do Tomcat, útil para estudar o que o Hibernate gera -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
     </persistence-unit>
 </persistence>
