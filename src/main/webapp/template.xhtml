@@ -5,32 +5,41 @@
       xmlns:p="primefaces"
       xmlns:ui="jakarta.faces.facelets"
       xmlns:f="jakarta.faces.core">
+    <!-- As páginas colocam aqui o f:metadata (f:viewAction que carrega a listagem) -->
+    <ui:insert name="metadata"></ui:insert>
     <h:head>
-        <title>Facelet Title</title>
-        <h:outputStylesheet library="sistema" name="css/admin.css"></h:outputStylesheet>
+        <title>#{not empty titulo ? titulo.concat(' | ') : ''}Sistema de Vendas</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <f:facet name="last">
+            <h:outputStylesheet library="sistema" name="css/admin.css"></h:outputStylesheet>
+        </f:facet>
     </h:head>
     <h:body>
         <div class="container-flex">
             <header class="header-flex">
-                <a href="#{request.contextPath}"  class="logo">
+                <a href="#{request.contextPath}/"  class="logo">
                     <h:graphicImage library="sistema" name="img/if_sistemas.png"></h:graphicImage>
                 </a>
-                <h:form>
+                <span class="nome-sistema">Sistema de Vendas</span>
+                <h:form id="frmMenu">
                     <p:menubar>
-                        <p:menuitem value="Dashboard" icon="pi pi-gauge" url="index.xhtml"></p:menuitem>
+                        <p:menuitem value="Dashboard" icon="pi pi-gauge" url="#{request.contextPath}/index.xhtml"></p:menuitem>
+                        <p:submenu label="Cadastros" icon="pi pi-file-check">
+                            <p:menuitem value="Marcas" icon="pi pi-tag" url="#{request.contextPath}/marca.xhtml"></p:menuitem>
+                            <p:menuitem value="Categorias" icon="pi pi-sitemap" url="#{request.contextPath}/categoria.xhtml"></p:menuitem>
+                            <p:menuitem value="Produtos" icon="pi pi-box" url="#{request.contextPath}/produto.xhtml"></p:menuitem>
+                        </p:submenu>
                     </p:menubar>
                 </h:form>
             </header>
             <main class="main-admin">
                 <div class="conteudo-paginas">
-                    <p:panel>
+                    <p:panel styleClass="painel-pagina">
                         <f:facet name="header">
-                            <div class="titulo-"><i class="pi pi-arrow-circle-right"></i> #{not empty titulo?titulo:"IF Sistemas"}</div> 
+                            <div class="titulo-paginas"><i class="pi pi-arrow-circle-right"></i> #{not empty titulo?titulo:"Sistema de Vendas"}</div>
                         </f:facet>
-                        <p:messages showDetail="true">
-                            <p:autoUpdate></p:autoUpdate>
-                        </p:messages>
-                        <p:growl showDetail="true">
+                        <!-- Mensagens de sucesso/erro de todas as páginas -->
+                        <p:growl id="growl" showDetail="true" life="6000">
                             <p:autoUpdate></p:autoUpdate>
                         </p:growl>
                         <ui:insert></ui:insert>
@@ -38,9 +47,16 @@
                 </div>
             </main>
             <footer class="footer-template">
-                IFTM Sistemas - 2026
+                IFTM Sistemas - 2026 · Programação WEB 2
             </footer>
         </div>
 
+        <!-- Diálogo de confirmação global: usado por todo botão que tiver <p:confirm> -->
+        <h:form id="frmConfirmacao">
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true" width="420">
+                <p:commandButton value="Não" type="button" styleClass="ui-confirmdialog-no ui-button-secondary ui-button-flat" icon="pi pi-times"/>
+                <p:commandButton value="Sim, continuar" type="button" styleClass="ui-confirmdialog-yes ui-button-danger" icon="pi pi-check"/>
+            </p:confirmDialog>
+        </h:form>
     </h:body>
 </html>
