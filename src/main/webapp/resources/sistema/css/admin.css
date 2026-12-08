@@ -81,6 +81,7 @@ body .ui-menu .ui-menu-list .ui-menuitem .ui-menuitem-link.ui-state-hover {
 
 body {
     background: var(--cor-fundo);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 .nome-sistema {
@@ -221,6 +222,7 @@ body {
     align-items: flex-start;
 }
 .previa-imagem .imagem-grande {
+    display: block;
     width: 220px;
     height: 220px;
     object-fit: cover;
@@ -281,6 +283,7 @@ body {
     justify-content: center;
     font-size: 1.3rem;
     color: #fff;
+    flex-shrink: 0;
 }
 .cartao .valor {
     font-size: 1.6rem;

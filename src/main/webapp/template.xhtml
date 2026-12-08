@@ -38,8 +38,9 @@
                         <f:facet name="header">
                             <div class="titulo-paginas"><i class="pi pi-arrow-circle-right"></i> #{not empty titulo?titulo:"Sistema de Vendas"}</div>
                         </f:facet>
-                        <!-- Mensagens de sucesso/erro de todas as páginas -->
-                        <p:growl id="growl" showDetail="true" life="6000">
+                        <!-- Mensagens de sucesso/erro das ações (salvar, excluir...). Os erros de validação
+                             de cada campo aparecem logo abaixo do próprio campo (p:message). -->
+                        <p:growl id="growl" showDetail="true" life="6000" globalOnly="true">
                             <p:autoUpdate></p:autoUpdate>
                         </p:growl>
                         <ui:insert></ui:insert>
