@@ -68,6 +68,8 @@
     </dependencies>
     
     <build>
+        <!-- WAR sem a versão no nome: no Tomcat a aplicação fica em /ppw2-java-web-maven -->
+        <finalName>ppw2-java-web-maven</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
