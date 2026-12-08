@@ -61,6 +61,9 @@ evoluídos. O código novo está organizado nos pacotes `br.edu.vendas.*` pedido
 | Build | Apache Maven | 3.9+ |
 | Utilitário | Lombok | 1.18 |
 
+> **Ambiente em que o projeto foi testado (Windows 10/11):** JDK Temurin 21.0.13, Maven 3.10.2,
+> Apache Tomcat 11.0.29 e PostgreSQL 16.16. As capturas de tela abaixo foram feitas nesse ambiente.
+
 ---
 
 ## 🗃 Modelo de dados
@@ -237,18 +240,20 @@ $CATALINA_HOME/bin/startup.sh      # Windows: startup.bat
 
 ## 📸 Capturas de tela
 
+Telas reais da aplicação rodando com os dados de `sql/02_dml.sql`.
+
 | Tela | Captura |
 |---|---|
-| Painel inicial | ![Dashboard](docs/screenshots/01-dashboard.png) |
-| Marcas: listagem com filtros e situação | ![Listagem de marcas](docs/screenshots/02-marcas-lista.png) |
-| Marcas: validação de nome duplicado | ![Nome duplicado](docs/screenshots/03-marcas-duplicada.png) |
-| Categorias: árvore com caminho hierárquico | ![Listagem de categorias](docs/screenshots/04-categorias-lista.png) |
-| Categorias: select hierárquico no cadastro | ![Select hierárquico](docs/screenshots/05-categorias-select.png) |
-| Categorias: exclusão bloqueada (growl) | ![Exclusão bloqueada](docs/screenshots/06-categorias-exclusao-bloqueada.png) |
-| Categorias: diálogo "Ver árvore" | ![Árvore](docs/screenshots/07-categorias-arvore.png) |
-| Produtos: listagem com miniaturas | ![Listagem de produtos](docs/screenshots/08-produtos-lista.png) |
-| Produtos: cadastro com upload e pré-visualização | ![Cadastro de produto](docs/screenshots/09-produtos-cadastro.png) |
-| Confirmação antes de excluir | ![Confirmação](docs/screenshots/10-confirmacao-exclusao.png) |
+| Painel inicial | ![Dashboard](docs/screenshots/01-dashboard.jpg) |
+| Marcas: listagem com filtros e situação | ![Listagem de marcas](docs/screenshots/02-marcas-lista.jpg) |
+| Marcas: validação de nome duplicado | ![Nome duplicado](docs/screenshots/03-marcas-duplicada.jpg) |
+| Categorias: árvore com caminho hierárquico | ![Listagem de categorias](docs/screenshots/04-categorias-lista.jpg) |
+| Categorias: select hierárquico no cadastro | ![Select hierárquico](docs/screenshots/05-categorias-select.jpg) |
+| Categorias: exclusão bloqueada (growl) | ![Exclusão bloqueada](docs/screenshots/06-categorias-exclusao-bloqueada.jpg) |
+| Categorias: diálogo "Ver árvore" | ![Árvore](docs/screenshots/07-categorias-arvore.jpg) |
+| Produtos: listagem com miniaturas | ![Listagem de produtos](docs/screenshots/08-produtos-lista.jpg) |
+| Produtos: cadastro com upload e pré-visualização | ![Cadastro de produto](docs/screenshots/09-produtos-cadastro.jpg) |
+| Confirmação antes de excluir | ![Confirmação](docs/screenshots/10-confirmacao-exclusao.jpg) |
 
 ---
 

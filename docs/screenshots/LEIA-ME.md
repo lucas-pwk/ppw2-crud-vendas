@@ -1,16 +1,19 @@
 # Capturas de tela
 
-Salve aqui as capturas usadas no README.md, com estes nomes exatos (PNG):
+Telas usadas no README.md, feitas com a aplicação rodando no Windows
+(JDK 21, Tomcat 11.0.29 e PostgreSQL 16.16) com os dados de `sql/02_dml.sql`.
 
-| Arquivo | O que mostrar |
+| Arquivo | O que mostra |
 |---|---|
-| `01-dashboard.png` | Página inicial com os cartões de totais |
-| `02-marcas-lista.png` | Listagem de marcas com uma marca "Inativa" visível |
-| `03-marcas-duplicada.png` | Tentativa de cadastrar "SAMSUNG" com o growl de erro |
-| `04-categorias-lista.png` | Listagem de categorias com nomes recuados e caminho hierárquico |
-| `05-categorias-select.png` | Formulário de categoria com o menu "Categoria pai" aberto (itens com `--`) |
-| `06-categorias-exclusao-bloqueada.png` | Tentativa de excluir "Informática" com o growl explicando que há subcategorias |
-| `07-categorias-arvore.png` | Diálogo "Ver árvore" aberto |
-| `08-produtos-lista.png` | Listagem de produtos com as miniaturas |
-| `09-produtos-cadastro.png` | Formulário de produto com uma imagem enviada na pré-visualização |
-| `10-confirmacao-exclusao.png` | Diálogo de confirmação antes de excluir |
+| `01-dashboard.jpg` | Página inicial com os totais do catálogo |
+| `02-marcas-lista.jpg` | Listagem de marcas com filtros e a marca "Gradiente" inativa |
+| `03-marcas-duplicada.jpg` | Tentativa de cadastrar "SAMSUNG" barrada pelo nome único |
+| `04-categorias-lista.jpg` | Árvore de categorias com nome recuado, caminho, pai e nível |
+| `05-categorias-select.jpg` | Select hierárquico de categoria pai (itens com `--` por nível) |
+| `06-categorias-exclusao-bloqueada.jpg` | Exclusão de "Informática" bloqueada por ter subcategorias |
+| `07-categorias-arvore.jpg` | Diálogo "Ver árvore" |
+| `08-produtos-lista.jpg` | Listagem de produtos com miniaturas |
+| `09-produtos-cadastro.jpg` | Cadastro de produto com imagem enviada e pré-visualização |
+| `10-confirmacao-exclusao.jpg` | Confirmação antes de excluir |
+
+Para refazer uma captura, substitua o arquivo mantendo o mesmo nome.
