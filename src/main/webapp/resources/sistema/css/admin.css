@@ -128,7 +128,7 @@ body {
     min-width: 260px;
 }
 .coluna-acoes {
-    width: 9.5rem;
+    width: 8rem;
     text-align: center !important;
     white-space: nowrap;
 }
@@ -188,6 +188,8 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    box-sizing: border-box;
+    max-width: 100%;
 }
 .nome-hierarquico .pi {
     color: var(--cor-texto-suave);

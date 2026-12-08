@@ -44,38 +44,38 @@
                 </div>
             </f:facet>
 
-            <p:column headerText="ID" sortBy="#{c.id}" styleClass="coluna-id">
+            <p:column headerText="ID" sortBy="#{c.id}" style="width: 6%">
                 <h:outputText value="#{c.id}"/>
             </p:column>
 
             <!-- Nome recuado conforme o nível, para enxergar a hierarquia -->
-            <p:column headerText="Nome" sortBy="#{c.nome}" filterBy="#{c.nome}" filterMatchMode="contains">
+            <p:column headerText="Nome" sortBy="#{c.nome}" filterBy="#{c.nome}" filterMatchMode="contains" style="width: 20%">
                 <span class="nome-hierarquico" style="padding-left: #{c.nivel * 1.6}rem">
                     <i class="pi #{c.raiz ? 'pi-folder' : 'pi-angle-right'}"></i>
                     <h:outputText value="#{c.nome}" style="#{c.raiz ? 'font-weight: 700' : ''}"/>
                 </span>
             </p:column>
 
-            <p:column headerText="Caminho hierárquico" sortBy="#{c.caminho}" filterBy="#{c.caminho}" filterMatchMode="contains">
+            <p:column headerText="Caminho hierárquico" sortBy="#{c.caminho}" filterBy="#{c.caminho}" filterMatchMode="contains" style="width: 26%">
                 <h:outputText value="#{c.caminho}"/>
             </p:column>
 
-            <p:column headerText="Categoria pai" sortBy="#{c.caminhoPai}" filterBy="#{c.caminhoPai}" filterMatchMode="contains">
+            <p:column headerText="Categoria pai" sortBy="#{c.caminhoPai}" filterBy="#{c.caminhoPai}" filterMatchMode="contains" style="width: 18%">
                 <h:outputText value="#{empty c.caminhoPai ? '(raiz)' : c.caminhoPai}" styleClass="#{empty c.caminhoPai ? 'texto-suave' : ''}"/>
             </p:column>
 
-            <p:column headerText="Nível" sortBy="#{c.nivel}" style="width: 6rem; text-align: center">
+            <p:column headerText="Nível" sortBy="#{c.nivel}" style="width: 7%; text-align: center">
                 <h:outputText value="#{c.nivel}"/>
             </p:column>
 
-            <p:column headerText="Subcategorias" style="width: 8.5rem; text-align: center">
+            <p:column headerText="Subcategorias" style="width: 10%; text-align: center">
                 <p:tag value="#{categoriaBean.quantidadeSubcategorias(c)}" severity="info" rounded="true"
                        rendered="#{categoriaBean.quantidadeSubcategorias(c) gt 0}"/>
                 <h:outputText value="—" styleClass="texto-suave"
                               rendered="#{categoriaBean.quantidadeSubcategorias(c) eq 0}"/>
             </p:column>
 
-            <p:column headerText="Ações" styleClass="coluna-acoes" style="width: 11rem">
+            <p:column headerText="Ações" styleClass="coluna-acoes" style="width: 13%">
                 <p:commandButton icon="pi pi-plus" title="Nova subcategoria"
                                  styleClass="rounded-button ui-button-success ui-button-flat"
                                  actionListener="#{categoriaBean.novaSubcategoria(c)}"
